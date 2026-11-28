@@ -115,3 +115,16 @@ http://127.0.0.1:8000/
 ## Author
 
 Developed as a Python and Django web development project.
+## Project Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### My Applications
+![My Applications](screenshots/Applications.png)
+
+### Add Application
+![Add Application](screenshots/Add_application.png)
+
+### Application Details
+![Application Details](screenshots/Application_details.png)
