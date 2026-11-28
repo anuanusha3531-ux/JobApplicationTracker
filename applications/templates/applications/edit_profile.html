@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile</title>
+</head>
+<body>
+    <h1>Edit My Profile</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Email Address:</label>
+        <input
+            type="email"
+            name="email"
+            value="{{ request.user.email }}"
+            placeholder="Enter your email"
+        >
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <a href="{% url 'profile' %}">Back to Profile</a>
+</body>
+</html>

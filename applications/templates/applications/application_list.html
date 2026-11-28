@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Job Applications | JobTracker</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #0f172a;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #93c5fd;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            color: #0f172a;
+        }
+
+        .header p {
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .add-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .export-btn {
+            background: #16a34a;
+            color: white;
+        }
+
+        .export-btn:hover {
+            background: #15803d;
+        }
+
+        /* Messages */
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #86efac;
+            font-weight: bold;
+        }
+
+        /* Search section */
+        .search-box {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        input, select {
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            flex: 1;
+            min-width: 180px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        .search-btn {
+            background: #0f172a;
+            color: white;
+        }
+
+        .clear-link {
+            color: #64748b;
+            text-decoration: none;
+            padding: 10px;
+        }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            overflow-x: auto;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+
+        .table-heading h2 {
+            font-size: 20px;
+            color: #0f172a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th {
+            background: #0f172a;
+            color: white;
+            padding: 16px 13px;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        th:first-child {
+            border-radius: 7px 0 0 7px;
+        }
+
+        th:last-child {
+            border-radius: 0 7px 7px 0;
+        }
+
+        td {
+            padding: 16px 13px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        /* Status badges */
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .applied {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .interview {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .selected {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Action buttons */
+        .actions {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 7px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .view-btn {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .edit-btn {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .action-btn:hover {
+            opacity: 0.8;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .pagination a {
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .pagination a:hover {
+            background: #1d4ed8;
+        }
+
+        .page-info {
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            padding-bottom: 20px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 16px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .container {
+                margin-top: 25px;
+                padding: 0 15px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .header > div:last-child {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">JobTracker</div>
+
+    <div class="nav-links">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'application_list' %}">My Applications</a>
+        <a href="{% url 'profile' %}">Profile</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1>My Job Applications</h1>
+            <p>Manage and track all your job applications in one place.</p>
+        </div>
+
+        <div>
+            <a href="{% url 'export_applications' %}"
+               class="button export-btn">
+                Export CSV
+            </a>
+
+            <a href="{% url 'add_application' %}"
+               class="button add-btn">
+                + Add Job
+            </a>
+        </div>
+    </div>
+
+    <!-- Search and Filter -->
+    <form method="GET" class="search-box">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search company or job role..."
+            value="{{ search_query }}"
+        >
+
+        <select name="status">
+            <option value="">All Statuses</option>
+
+            <option value="Applied"
+                {% if status_filter == 'Applied' %}selected{% endif %}>
+                Applied
+            </option>
+
+            <option value="Interview"
+                {% if status_filter == 'Interview' %}selected{% endif %}>
+                Interview
+            </option>
+
+            <option value="Selected"
+                {% if status_filter == 'Selected' %}selected{% endif %}>
+                Selected
+            </option>
+
+            <option value="Rejected"
+                {% if status_filter == 'Rejected' %}selected{% endif %}>
+                Rejected
+            </option>
+        </select>
+
+        <button type="submit" class="button search-btn">
+            Search
+        </button>
+
+        <a href="{% url 'application_list' %}" class="clear-link">
+            Clear
+        </a>
+
+    </form>
+
+    <!-- Applications Table -->
+    <div class="table-container">
+
+        <div class="table-heading">
+            <h2>Application Records</h2>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Job Role</th>
+                    <th>Location</th>
+                    <th>Job Type</th>
+                    <th>Application Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for job in applications %}
+
+                <tr>
+                    <td><strong>{{ job.company_name }}</strong></td>
+                    <td>{{ job.job_role }}</td>
+                    <td>{{ job.job_location }}</td>
+                    <td>{{ job.job_type }}</td>
+                    <td>{{ job.application_date }}</td>
+
+                    <td>
+                        <span class="status {{ job.status|lower }}">
+                            {{ job.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="actions">
+
+                            <a href="{% url 'view_application' job.id %}"
+                               class="action-btn view-btn">
+                                View
+                            </a>
+
+                            <a href="{% url 'edit_application' job.id %}"
+                               class="action-btn edit-btn">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'delete_application' job.id %}"
+                               class="action-btn delete-btn">
+                                Delete
+                            </a>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="empty">
+                        No job applications found.
+                        Try adding an application or changing your search.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+
+            <a href="?page=1&search={{ search_query|urlencode }}&status={{ status_filter|urlencode }}">
+                First
+            </a>
+
+            <a href="?page={{ page_obj.previous_page_number }}&search={{ search_query|urlencode }}&status={{ status_filter|urlencode }}">
+                Previous
+            </a>
+
+        {% endif %}
+
+        <span class="page-info">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+
+            <a href="?page={{ page_obj.next_page_number }}&search={{ search_query|urlencode }}&status={{ status_filter|urlencode }}">
+                Next
+            </a>
+
+            <a href="?page={{ page_obj.paginator.num_pages }}&search={{ search_query|urlencode }}&status={{ status_filter|urlencode }}">
+                Last
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="footer">
+        Job Application Tracker | Developed using Python and Django
+    </div>
+
+</div>
+
+</body>
+</html>
