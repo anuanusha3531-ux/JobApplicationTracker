@@ -121,7 +121,7 @@ Developed as a Python and Django web development project.
 ![Dashboard](screenshots/dashboard.png)
 
 ### My Applications
-![My Applications](screenshots/Applications.png)
+![My Applications](screenshots/Application.png)
 
 ### Add Application
 ![Add Application](screenshots/Add_application.png)
